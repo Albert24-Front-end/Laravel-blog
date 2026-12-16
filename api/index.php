@@ -57,6 +57,15 @@ if ($dbConnection === 'sqlite') {
     $_SERVER['DB_DATABASE'] = $dbPath;
 }
 
+// Provide Neon endpoint ID via PGOPTIONS for libpq versions without TLS SNI support
+$pgHost = getenv('PGHOST') ?: ($_ENV['PGHOST'] ?? parse_url((string) (getenv('DATABASE_URL') ?: ''), PHP_URL_HOST));
+if (is_string($pgHost) && str_contains($pgHost, '.neon.tech') && ! getenv('PGOPTIONS')) {
+    $endpointId = strtok($pgHost, '.');
+    putenv("PGOPTIONS=endpoint={$endpointId}");
+    $_ENV['PGOPTIONS'] = "endpoint={$endpointId}";
+    $_SERVER['PGOPTIONS'] = "endpoint={$endpointId}";
+}
+
 // Register Composer autoloader
 require __DIR__.'/../vendor/autoload.php';
 

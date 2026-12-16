@@ -22,8 +22,14 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        $exceptions->report(function (Throwable $e): void {
-            error_log('[EXCEPTION] '.get_class($e).': '.$e->getMessage().' in '.$e->getFile().':'.$e->getLine());
+        $exceptions->report(function (Throwable $e): ?bool {
+            if (getenv('VERCEL') || isset($_SERVER['VERCEL'])) {
+                error_log('[EXCEPTION] '.get_class($e).': '.$e->getMessage().' in '.$e->getFile().':'.$e->getLine());
+
+                return false;
+            }
+
+            return null;
         });
 
         $exceptions->shouldRenderJsonWhen(
