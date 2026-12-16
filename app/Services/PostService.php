@@ -2,17 +2,18 @@
 
 namespace App\Services;
 
+use App\Data\PostData;
 use App\Models\Post;
 use App\Models\User;
 
 class PostService
 {
-    public function createPost(null $user, string $message): Post
+    public function createPost(User $user, PostData $data): Post
     {
-        return Post::create([
-            'user_id' => null,
-            'message' => $message,
+        $post = $user->posts()->create([
+            'message' => $data->message,
         ]);
+        return $post;
     }
 
     public function updatePost(Post $post, string $message): void

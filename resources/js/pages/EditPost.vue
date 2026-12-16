@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useForm } from '@inertiajs/vue3';
+import {Link, useForm} from '@inertiajs/vue3';
 import DefaultLayout from '@/components/layouts/default.vue';
 import type PostData from '@/types/post';
 import { update } from '@/routes/posts';
@@ -24,7 +24,7 @@ function submitEditPost(): void {
 <template>
     <div class="mx-auto max-w-2xl">
         <h1 class="text-3xl font-bold mt-8">Edit Post</h1>
-        <div class="card mt-8 bg-base-100 shadow">
+        <div class="card mt-8 bg-base-100">
             <div class="card-body">
                 <form @submit.prevent="submitEditPost" class="space-y-4">
                     <div class="form-control w-full">
@@ -34,7 +34,7 @@ function submitEditPost(): void {
                         </div>
                     </div>
                     <div class="card-actions mt-4 flex items-center justify-between">
-                        <a href="/home" class="btn btn-sm btn-ghost">Cancel</a>
+                        <Link href="/home" class="btn btn-sm btn-ghost">Cancel</Link>
                         <button type="submit" class="btn btn-primary btn-sm" :disabled="form.processing">
                             {{ form.processing ? 'Updating...' : 'Update Post' }}
                         </button>

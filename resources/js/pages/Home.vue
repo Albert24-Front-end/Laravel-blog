@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { Head, useForm } from '@inertiajs/vue3';
+import { computed } from "vue";
+import {Head, useForm, usePage} from '@inertiajs/vue3';
 import DefaultLayout from '@/components/layouts/default.vue';
 import PostCard from '@/components/UI/Post.vue';
 import Post from '@/types/post';
 import { store } from '@/routes/posts';
+import {SharedProps} from "@/types";
 
 defineOptions({
     layout: DefaultLayout,
@@ -12,6 +14,10 @@ defineOptions({
 const props = defineProps<{
     posts: Post[];
 }>();
+
+const page = usePage<SharedProps>();
+
+const user = computed(() => page.props.auth?.user ?? null);
 
 const form = useForm({
     message: '',
@@ -29,7 +35,7 @@ function submitPost(): void {
 
     <div class="mx-auto max-w-2xl">
         <h1 class="text-3xl font-bold mt-8">Latest Posts</h1>
-        <div class="card mt-8 bg-base-100 shadow">
+        <div v-if="user" class="card mt-8 bg-base-100 shadow">
             <div class="card-body">
                 <!--<h1 class="text-3xl font-bold">Welcome to Laraveler!</h1>
                 <p class="mt-4 text-base-content/60">

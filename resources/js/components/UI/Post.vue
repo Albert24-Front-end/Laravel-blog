@@ -1,11 +1,21 @@
 <script setup lang="ts">
+import { computed } from "vue";
 import PostData from '@/types/post';
-import { router } from '@inertiajs/vue3';
+import {Link, router, usePage} from '@inertiajs/vue3';
 import { destroy, edit } from '@/routes/posts';
+import {SharedProps} from "@/types";
 
 const props = defineProps<{
     post: PostData;
 }>();
+
+const page = usePage<SharedProps>();
+
+const user = computed(() => page.props.auth?.user ?? null);
+
+const isOwner = computed(() => {
+    return !!user.value && user.value.id === props.post.user_id;
+})
 
 function formatDate(date: string | null): string {
     if (!date) {
@@ -41,12 +51,12 @@ function deletePost(): void {
 </script>
 
 <template>
-    <div class="card mt-8 bg-base-100 shadow">
+    <div class="card mt-8 bg-base-100">
         <div class="card-body">
             <div class="flex items-start space-x-3">
                 <div v-if="post.user" class="avatar">
                     <div class="size-10 rounded-full">
-                        <img src="https://avatars.laravel.cloud/{{urlencode(post.user.email)}}" alt="{{post.user.name}}'s avatar" class="rounded-full" />
+                        <img :src="`https://avatars.laravel.cloud/${encodeURIComponent(post.user.email)}?vibe=ocean`" :alt="`${post.user.name}'s avatar`" class="rounded-full" />
                     </div>
                 </div>
                 <div v-else class="avatar placeholder">
@@ -61,16 +71,14 @@ function deletePost(): void {
                             <div class="mt-1">{{ props.post.message }}</div>
 
                             <dl class="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm text-gray-500">
-                                <dt>User email</dt>
-                                <dd>{{ props.post.user?.email ?? 'Not available' }}</dd>
                                 <dt>Published</dt>
                                 <dd>{{ formatDate(props.post.created_at) }}</dd>
                                 <dt v-if="wasEdited()">Updated</dt>
                                 <dd v-if="wasEdited()">{{ formatDate(props.post.updated_at) }}</dd>
                             </dl>
                         </div>
-                        <div class="flex gap-1">
-                            <a :href="edit.url(props.post.id)" class="btn btn-xs btn-ghost">Edit</a>
+                        <div v-if="isOwner" class="flex gap-1">
+                            <Link :href="edit.url(props.post.id)" class="btn btn-xs btn-ghost">Edit</Link>
                             <button type="button" class="btn btn-xs btn-ghost text-error" @click="deletePost">Delete</button>
                         </div>
                     </div>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Data\PostData;
 use Illuminate\Foundation\Http\FormRequest;
 
 class PostRequest extends FormRequest
@@ -23,5 +24,10 @@ class PostRequest extends FormRequest
     public function authorize(): bool
     {
         return true;
+    }
+
+    public function toDTO(): PostData
+    {
+        return new PostData(...$this->validated());
     }
 }

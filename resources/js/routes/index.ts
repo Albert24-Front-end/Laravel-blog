@@ -79,7 +79,7 @@ welcome.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     welcome.form = welcomeForm
 /**
 * @see \App\Http\Controllers\PostController::home
- * @see app/Http/Controllers/PostController.php:14
+ * @see app/Http/Controllers/PostController.php:16
  * @route '/home'
  */
 export const home = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -94,7 +94,7 @@ home.definition = {
 
 /**
 * @see \App\Http\Controllers\PostController::home
- * @see app/Http/Controllers/PostController.php:14
+ * @see app/Http/Controllers/PostController.php:16
  * @route '/home'
  */
 home.url = (options?: RouteQueryOptions) => {
@@ -103,7 +103,7 @@ home.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\PostController::home
- * @see app/Http/Controllers/PostController.php:14
+ * @see app/Http/Controllers/PostController.php:16
  * @route '/home'
  */
 home.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -112,7 +112,7 @@ home.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 /**
 * @see \App\Http\Controllers\PostController::home
- * @see app/Http/Controllers/PostController.php:14
+ * @see app/Http/Controllers/PostController.php:16
  * @route '/home'
  */
 home.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -122,7 +122,7 @@ home.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
     /**
 * @see \App\Http\Controllers\PostController::home
- * @see app/Http/Controllers/PostController.php:14
+ * @see app/Http/Controllers/PostController.php:16
  * @route '/home'
  */
     const homeForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -132,7 +132,7 @@ home.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
             /**
 * @see \App\Http\Controllers\PostController::home
- * @see app/Http/Controllers/PostController.php:14
+ * @see app/Http/Controllers/PostController.php:16
  * @route '/home'
  */
         homeForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -141,7 +141,7 @@ home.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
             /**
 * @see \App\Http\Controllers\PostController::home
- * @see app/Http/Controllers/PostController.php:14
+ * @see app/Http/Controllers/PostController.php:16
  * @route '/home'
  */
         homeForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -155,3 +155,168 @@ home.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
         })
     
     home.form = homeForm
+/**
+* @see \App\Http\Controllers\RegisterController::__invoke
+ * @see app/Http/Controllers/RegisterController.php:12
+ * @route '/auth/register'
+ */
+export const register = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: register.url(options),
+    method: 'post',
+})
+
+register.definition = {
+    methods: ["post"],
+    url: '/auth/register',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\RegisterController::__invoke
+ * @see app/Http/Controllers/RegisterController.php:12
+ * @route '/auth/register'
+ */
+register.url = (options?: RouteQueryOptions) => {
+    return register.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\RegisterController::__invoke
+ * @see app/Http/Controllers/RegisterController.php:12
+ * @route '/auth/register'
+ */
+register.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: register.url(options),
+    method: 'post',
+})
+
+    /**
+* @see \App\Http\Controllers\RegisterController::__invoke
+ * @see app/Http/Controllers/RegisterController.php:12
+ * @route '/auth/register'
+ */
+    const registerForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: register.url(options),
+        method: 'post',
+    })
+
+            /**
+* @see \App\Http\Controllers\RegisterController::__invoke
+ * @see app/Http/Controllers/RegisterController.php:12
+ * @route '/auth/register'
+ */
+        registerForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: register.url(options),
+            method: 'post',
+        })
+    
+    register.form = registerForm
+/**
+* @see \App\Http\Controllers\LoginController::__invoke
+ * @see app/Http/Controllers/LoginController.php:15
+ * @route '/auth/login'
+ */
+export const login = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: login.url(options),
+    method: 'post',
+})
+
+login.definition = {
+    methods: ["post"],
+    url: '/auth/login',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\LoginController::__invoke
+ * @see app/Http/Controllers/LoginController.php:15
+ * @route '/auth/login'
+ */
+login.url = (options?: RouteQueryOptions) => {
+    return login.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\LoginController::__invoke
+ * @see app/Http/Controllers/LoginController.php:15
+ * @route '/auth/login'
+ */
+login.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: login.url(options),
+    method: 'post',
+})
+
+    /**
+* @see \App\Http\Controllers\LoginController::__invoke
+ * @see app/Http/Controllers/LoginController.php:15
+ * @route '/auth/login'
+ */
+    const loginForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: login.url(options),
+        method: 'post',
+    })
+
+            /**
+* @see \App\Http\Controllers\LoginController::__invoke
+ * @see app/Http/Controllers/LoginController.php:15
+ * @route '/auth/login'
+ */
+        loginForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: login.url(options),
+            method: 'post',
+        })
+    
+    login.form = loginForm
+/**
+* @see \App\Http\Controllers\LogoutController::__invoke
+ * @see app/Http/Controllers/LogoutController.php:11
+ * @route '/auth/logout'
+ */
+export const logout = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: logout.url(options),
+    method: 'post',
+})
+
+logout.definition = {
+    methods: ["post"],
+    url: '/auth/logout',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\LogoutController::__invoke
+ * @see app/Http/Controllers/LogoutController.php:11
+ * @route '/auth/logout'
+ */
+logout.url = (options?: RouteQueryOptions) => {
+    return logout.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\LogoutController::__invoke
+ * @see app/Http/Controllers/LogoutController.php:11
+ * @route '/auth/logout'
+ */
+logout.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: logout.url(options),
+    method: 'post',
+})
+
+    /**
+* @see \App\Http\Controllers\LogoutController::__invoke
+ * @see app/Http/Controllers/LogoutController.php:11
+ * @route '/auth/logout'
+ */
+    const logoutForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: logout.url(options),
+        method: 'post',
+    })
+
+            /**
+* @see \App\Http\Controllers\LogoutController::__invoke
+ * @see app/Http/Controllers/LogoutController.php:11
+ * @route '/auth/logout'
+ */
+        logoutForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: logout.url(options),
+            method: 'post',
+        })
+    
+    logout.form = logoutForm

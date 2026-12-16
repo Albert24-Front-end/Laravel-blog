@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../wayfinder'
 /**
 * @see \App\Http\Controllers\PostController::store
- * @see app/Http/Controllers/PostController.php:21
+ * @see app/Http/Controllers/PostController.php:23
  * @route '/posts'
  */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\PostController::store
- * @see app/Http/Controllers/PostController.php:21
+ * @see app/Http/Controllers/PostController.php:23
  * @route '/posts'
  */
 store.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\PostController::store
- * @see app/Http/Controllers/PostController.php:21
+ * @see app/Http/Controllers/PostController.php:23
  * @route '/posts'
  */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\PostController::store
- * @see app/Http/Controllers/PostController.php:21
+ * @see app/Http/Controllers/PostController.php:23
  * @route '/posts'
  */
     const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -45,7 +45,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\PostController::store
- * @see app/Http/Controllers/PostController.php:21
+ * @see app/Http/Controllers/PostController.php:23
  * @route '/posts'
  */
         storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -56,7 +56,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     store.form = storeForm
 /**
 * @see \App\Http\Controllers\PostController::edit
- * @see app/Http/Controllers/PostController.php:28
+ * @see app/Http/Controllers/PostController.php:30
  * @route '/posts/{post}/edit'
  */
 export const edit = (args: { post: number | { id: number } } | [post: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -71,7 +71,7 @@ edit.definition = {
 
 /**
 * @see \App\Http\Controllers\PostController::edit
- * @see app/Http/Controllers/PostController.php:28
+ * @see app/Http/Controllers/PostController.php:30
  * @route '/posts/{post}/edit'
  */
 edit.url = (args: { post: number | { id: number } } | [post: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -104,7 +104,7 @@ edit.url = (args: { post: number | { id: number } } | [post: number | { id: numb
 
 /**
 * @see \App\Http\Controllers\PostController::edit
- * @see app/Http/Controllers/PostController.php:28
+ * @see app/Http/Controllers/PostController.php:30
  * @route '/posts/{post}/edit'
  */
 edit.get = (args: { post: number | { id: number } } | [post: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -113,7 +113,7 @@ edit.get = (args: { post: number | { id: number } } | [post: number | { id: numb
 })
 /**
 * @see \App\Http\Controllers\PostController::edit
- * @see app/Http/Controllers/PostController.php:28
+ * @see app/Http/Controllers/PostController.php:30
  * @route '/posts/{post}/edit'
  */
 edit.head = (args: { post: number | { id: number } } | [post: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -123,7 +123,7 @@ edit.head = (args: { post: number | { id: number } } | [post: number | { id: num
 
     /**
 * @see \App\Http\Controllers\PostController::edit
- * @see app/Http/Controllers/PostController.php:28
+ * @see app/Http/Controllers/PostController.php:30
  * @route '/posts/{post}/edit'
  */
     const editForm = (args: { post: number | { id: number } } | [post: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -133,7 +133,7 @@ edit.head = (args: { post: number | { id: number } } | [post: number | { id: num
 
             /**
 * @see \App\Http\Controllers\PostController::edit
- * @see app/Http/Controllers/PostController.php:28
+ * @see app/Http/Controllers/PostController.php:30
  * @route '/posts/{post}/edit'
  */
         editForm.get = (args: { post: number | { id: number } } | [post: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -142,7 +142,7 @@ edit.head = (args: { post: number | { id: number } } | [post: number | { id: num
         })
             /**
 * @see \App\Http\Controllers\PostController::edit
- * @see app/Http/Controllers/PostController.php:28
+ * @see app/Http/Controllers/PostController.php:30
  * @route '/posts/{post}/edit'
  */
         editForm.head = (args: { post: number | { id: number } } | [post: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -158,7 +158,7 @@ edit.head = (args: { post: number | { id: number } } | [post: number | { id: num
     edit.form = editForm
 /**
 * @see \App\Http\Controllers\PostController::update
- * @see app/Http/Controllers/PostController.php:35
+ * @see app/Http/Controllers/PostController.php:38
  * @route '/posts/{post}'
  */
 export const update = (args: { post: number | { id: number } } | [post: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -173,7 +173,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\PostController::update
- * @see app/Http/Controllers/PostController.php:35
+ * @see app/Http/Controllers/PostController.php:38
  * @route '/posts/{post}'
  */
 update.url = (args: { post: number | { id: number } } | [post: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -206,7 +206,7 @@ update.url = (args: { post: number | { id: number } } | [post: number | { id: nu
 
 /**
 * @see \App\Http\Controllers\PostController::update
- * @see app/Http/Controllers/PostController.php:35
+ * @see app/Http/Controllers/PostController.php:38
  * @route '/posts/{post}'
  */
 update.put = (args: { post: number | { id: number } } | [post: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
@@ -216,7 +216,7 @@ update.put = (args: { post: number | { id: number } } | [post: number | { id: nu
 
     /**
 * @see \App\Http\Controllers\PostController::update
- * @see app/Http/Controllers/PostController.php:35
+ * @see app/Http/Controllers/PostController.php:38
  * @route '/posts/{post}'
  */
     const updateForm = (args: { post: number | { id: number } } | [post: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -231,7 +231,7 @@ update.put = (args: { post: number | { id: number } } | [post: number | { id: nu
 
             /**
 * @see \App\Http\Controllers\PostController::update
- * @see app/Http/Controllers/PostController.php:35
+ * @see app/Http/Controllers/PostController.php:38
  * @route '/posts/{post}'
  */
         updateForm.put = (args: { post: number | { id: number } } | [post: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -247,7 +247,7 @@ update.put = (args: { post: number | { id: number } } | [post: number | { id: nu
     update.form = updateForm
 /**
 * @see \App\Http\Controllers\PostController::destroy
- * @see app/Http/Controllers/PostController.php:43
+ * @see app/Http/Controllers/PostController.php:46
  * @route '/posts/{post}/delete'
  */
 export const destroy = (args: { post: number | { id: number } } | [post: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -262,7 +262,7 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\PostController::destroy
- * @see app/Http/Controllers/PostController.php:43
+ * @see app/Http/Controllers/PostController.php:46
  * @route '/posts/{post}/delete'
  */
 destroy.url = (args: { post: number | { id: number } } | [post: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -295,7 +295,7 @@ destroy.url = (args: { post: number | { id: number } } | [post: number | { id: n
 
 /**
 * @see \App\Http\Controllers\PostController::destroy
- * @see app/Http/Controllers/PostController.php:43
+ * @see app/Http/Controllers/PostController.php:46
  * @route '/posts/{post}/delete'
  */
 destroy.delete = (args: { post: number | { id: number } } | [post: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
@@ -305,7 +305,7 @@ destroy.delete = (args: { post: number | { id: number } } | [post: number | { id
 
     /**
 * @see \App\Http\Controllers\PostController::destroy
- * @see app/Http/Controllers/PostController.php:43
+ * @see app/Http/Controllers/PostController.php:46
  * @route '/posts/{post}/delete'
  */
     const destroyForm = (args: { post: number | { id: number } } | [post: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -320,7 +320,7 @@ destroy.delete = (args: { post: number | { id: number } } | [post: number | { id
 
             /**
 * @see \App\Http\Controllers\PostController::destroy
- * @see app/Http/Controllers/PostController.php:43
+ * @see app/Http/Controllers/PostController.php:46
  * @route '/posts/{post}/delete'
  */
         destroyForm.delete = (args: { post: number | { id: number } } | [post: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

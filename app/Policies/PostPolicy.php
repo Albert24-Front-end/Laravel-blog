@@ -32,12 +32,14 @@ class PostPolicy
 
     public function update(User $user, Post $post): bool
     {
-        return $post->user()->is($user);
+        // return $post->user()->is($user); - другой способ задать ограничение
+        // return true; - снятие ограничения
+        return $user->id === $post->user_id;
     }
 
     public function delete(User $user, Post $post): bool
     {
-        return $post->user()->is($user);
+        return $user->id === $post->user_id;
     }
 
     public function restore(User $user, Post $post): bool
